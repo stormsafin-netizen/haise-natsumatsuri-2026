@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>令和8年度 拝師夏祭り 運営手順書</title>
+<style>
+  :root{
+    --navy:#1a2b4a; --indigo:#27408b; --red:#d4453b; --gold:#e8a426;
+    --ink:#22242a; --sub:#5c6270; --line:#e3e0d8; --paper:#fbf8f1;
+    --card:#ffffff; --soft:#f3efe6; --green:#2f8f5b; --bluechip:#eef3fb;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    color:var(--ink); background:var(--paper); line-height:1.7; font-size:16px;
+  }
+  .wrap{max-width:880px; margin:0 auto; padding:0 18px 80px;}
+
+  /* header */
+  header{
+    background:linear-gradient(135deg,var(--navy),var(--indigo));
+    color:#fff; padding:30px 0 26px; position:relative; overflow:hidden;
+    border-bottom:5px solid var(--gold);
+  }
+  header::before{content:"祭"; position:absolute; right:-10px; top:-26px; font-size:170px; font-weight:900; color:rgba(255,255,255,.06);}
+  header .wrap{position:relative;}
+  .lantern{display:inline-flex; gap:6px; margin-bottom:8px;}
+  .lantern span{width:13px; height:18px; border-radius:3px; display:inline-block;}
+  h1{margin:0; font-size:27px; letter-spacing:.02em;}
+  .sub{margin-top:6px; color:#cdd6ea; font-size:14px;}
+  .badge-row{margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;}
+  .badge{background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25); padding:4px 11px; border-radius:20px; font-size:12.5px;}
+
+  /* nav */
+  nav{position:sticky; top:0; z-index:20; background:rgba(251,248,241,.96); backdrop-filter:blur(6px);
+      border-bottom:1px solid var(--line); padding:9px 0;}
+  nav .wrap{display:flex; gap:6px; flex-wrap:wrap; padding-top:0; padding-bottom:0;}
+  nav a{font-size:13px; text-decoration:none; color:var(--indigo); background:#fff; border:1px solid var(--line);
+        padding:5px 10px; border-radius:8px; white-space:nowrap;}
+  nav a:hover{background:var(--indigo); color:#fff;}
+
+  /* accordion */
+  .acc-controls{display:flex; gap:8px; margin:18px 0 4px;}
+  .acc-controls button{font-size:13px; border:1px solid var(--indigo); background:#fff; color:var(--indigo);
+      padding:6px 14px; border-radius:20px; cursor:pointer;}
+  .acc-controls button:hover{background:var(--indigo); color:#fff;}
+  .acc{border:1px solid var(--line); border-radius:14px; background:#fff; margin-top:12px; overflow:hidden;
+       box-shadow:0 1px 0 rgba(0,0,0,.02); scroll-margin-top:54px;}
+  .acc-head{width:100%; text-align:left; border:none; background:#fff; cursor:pointer; font:inherit; color:var(--ink);
+       padding:15px 18px; display:flex; align-items:flex-start; gap:12px; border-left:6px solid var(--red);}
+  .acc-head:hover{background:#fdfbf6;}
+  .acc-head .htxt{flex:1;}
+  .acc-head .ttl{font-size:19px; font-weight:700; line-height:1.3;}
+  .acc-head .ttl .em{font-size:18px; margin-right:5px;}
+  .acc-head small{display:block; font-size:12.5px; color:var(--sub); font-weight:400; margin-top:3px;}
+  .acc-head .chev{flex:none; width:27px; height:27px; border-radius:50%; background:var(--soft); color:var(--indigo);
+       display:flex; align-items:center; justify-content:center; font-size:14px; transition:transform .2s; margin-top:2px;}
+  .acc.open .acc-head .chev{transform:rotate(180deg); background:var(--indigo); color:#fff;}
+  .acc-panel{display:none; padding:2px 18px 18px;}
+  .acc.open > .acc-panel{display:block;}
+  .acc-panel > .card{border:none; box-shadow:none; padding:0; margin:0;}
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-bottom:14px;
+        box-shadow:0 1px 0 rgba(0,0,0,.02);}
+
+  .policy{margin:0; padding-left:20px;}
+  .policy li{margin-bottom:7px;}
+  .policy b{color:var(--red);}
+  .flag{display:inline-block; background:var(--red); color:#fff; font-size:11px; padding:1px 8px; border-radius:5px; margin-right:6px; vertical-align:middle;}
+  .flag.keep{background:var(--green);}
+  .flag.new{background:var(--gold); color:#3a2a05;}
+
+  /* contacts */
+  .contacts{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px;}
+  .contact{background:var(--soft); border-radius:10px; padding:11px 13px;}
+  .contact .role{font-size:12px; color:var(--sub);}
+  .contact .name{font-weight:700; font-size:16px;}
+  .contact .tel{font-size:14px; color:var(--indigo); letter-spacing:.02em;}
+
+  /* timeline */
+  .tl{position:relative; margin-left:8px; padding-left:24px; border-left:3px solid var(--line);}
+  .tl .item{position:relative; padding-bottom:18px;}
+  .tl .item::before{content:""; position:absolute; left:-31px; top:3px; width:14px; height:14px; border-radius:50%;
+       background:var(--gold); border:3px solid #fff; box-shadow:0 0 0 2px var(--gold);}
+  .tl .when{font-weight:700; color:var(--navy);}
+  .tl .what{margin-top:2px;}
+  .tl .what .doc{font-size:12.5px; color:var(--sub);}
+
+  /* day schedule */
+  table.sched{width:100%; border-collapse:collapse; font-size:14.5px;}
+  table.sched th,table.sched td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top;}
+  table.sched th{background:var(--navy); color:#fff; font-weight:600;}
+  table.sched td.time{white-space:nowrap; font-weight:700; color:var(--indigo); width:78px;}
+  table.sched tr:nth-child(even) td{background:#faf7f0;}
+
+  /* role filter */
+  .filter{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:14px;}
+  .filter button{font-size:13px; border:1px solid var(--indigo); background:#fff; color:var(--indigo);
+      padding:6px 12px; border-radius:20px; cursor:pointer;}
+  .filter button.active{background:var(--indigo); color:#fff;}
+  .rolecard{border:1px solid var(--line); border-radius:12px; margin-bottom:11px; overflow:hidden;}
+  .rolecard h3{margin:0; font-size:15.5px; padding:11px 15px; background:var(--bluechip); color:var(--navy);
+      display:flex; align-items:center; gap:8px;}
+  .rolecard h3 .who{margin-left:auto; font-size:12px; color:var(--sub); font-weight:400;}
+  .rolecard ul{margin:0; padding:13px 18px 15px;}
+  .rolecard li{margin-bottom:6px;}
+  .check{list-style:none; padding-left:0;}
+  .check li{position:relative; padding-left:26px; margin-bottom:7px;}
+  .check li::before{content:""; position:absolute; left:0; top:3px; width:16px; height:16px; border:2px solid var(--indigo); border-radius:4px;}
+
+  /* money */
+  table.money{width:100%; border-collapse:collapse; font-size:14.5px;}
+  table.money th,table.money td{border:1px solid var(--line); padding:7px 10px;}
+  table.money th{background:var(--soft);}
+  table.money td.num{text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .tot{font-weight:700; background:#fff7e6;}
+
+  .note{background:#fff7e6; border:1px solid #f0d692; border-radius:10px; padding:11px 14px; font-size:13.5px; margin:10px 0;}
+  .note b{color:#9a6a06;}
+  .tag-confirm{color:var(--red); font-weight:700; font-size:12.5px;}
+
+  details.files{background:#fff; border:1px solid var(--line); border-radius:12px; padding:4px 16px; margin-bottom:10px;}
+  details.files summary{cursor:pointer; font-weight:700; padding:9px 0; color:var(--navy);}
+  details.files ul{margin:4px 0 12px; font-size:13.5px; columns:2; column-gap:24px;}
+  details.files li{margin-bottom:3px; break-inside:avoid;}
+
+  footer{margin-top:40px; padding-top:18px; border-top:1px solid var(--line); font-size:12.5px; color:var(--sub);}
+  .printbtn{position:fixed; right:18px; bottom:18px; z-index:30; background:var(--red); color:#fff; border:none;
+      padding:12px 18px; border-radius:30px; font-size:14px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.25);}
+
+  @media (max-width:560px){ details.files ul{columns:1;} h1{font-size:22px;} .acc-head .ttl{font-size:17px;} }
+  @media print{
+    nav,.printbtn,.filter,.acc-controls{display:none;}
+    body{background:#fff; font-size:12px;}
+    header{background:var(--navy)!important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .card,.rolecard,.acc{break-inside:avoid; box-shadow:none;}
+    .acc-head .chev{display:none;}
+    .rolecard{display:block!important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="lantern">
+      <span style="background:#e8a426"></span><span style="background:#d4453b"></span>
+      <span style="background:#fff"></span><span style="background:#d4453b"></span><span style="background:#e8a426"></span>
+    </div>
+    <h1>令和8年度（2026）拝師夏祭り 運営手順書</h1>
+    <div class="sub">主催：拝師自治会／主管：拝師公民館　　会場：拝師公会堂・公会堂前広場</div>
+    <div class="badge-row">
+      <span class="badge">🎆 開催日：8/15(土) 18:00開始</span>
+      <span class="badge">🗓 第一回実行委員会：7/19(日)</span>
+      <span class="badge">📦 物品借用期間：8/7〜8/19</span>
+      <span class="badge">📝 6/28運営会合の決定を反映</span>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#policy">今年の方針</a>
+  <a href="#meeting0628">6/28会合の決定</a>
+  <a href="#contact">連絡先</a>
+  <a href="#timeline">準備の段取り</a>
+  <a href="#day">当日の進行</a>
+  <a href="#roles">役割別やること</a>
+  <a href="#money">予算・会計</a>
+  <a href="#stalls">屋台・買い出し</a>
+  <a href="#files">元ファイル一覧</a>
+</div></nav>
+
+<div class="wrap">
+
+  <div class="note" style="margin-top:18px;">
+    この手順書は、USB内の <b>公民館/2026</b> の実物ファイル（予算・方針メモ、各種依頼文書、配置図、買い出し一覧ほか）と、
+    <b>過去年度（2019〜2025）</b>の段取り（司会原稿・会計報告・実行委員名簿・パンフレット）を読み合わせて作りました。
+    <span class="tag-confirm">赤字の「要確認」</span>は、今年まだ確定していない・委員会で詰める項目です。
+    <br><b>2026/6/28 の運営会合の決定事項・To-Do・館長引き継ぎを反映しました（「6/28運営会合の決定」を参照）。</b>
+    <br>各見出しを<b>クリックで開閉</b>できます。
+  </div>
+
+  <div class="acc-controls">
+    <button id="openAll">＋ 全部開く</button>
+    <button id="closeAll">− 全部閉じる</button>
+  </div>
+
+  <!-- 今年の方針 -->
+  <section class="acc" id="policy">
+    <button class="acc-head">
+      <span class="htxt"><span class="ttl"><span class="em">📣</span>今年の方針（令和8年度）</span>
+      <small>出典：令和8年度 拝師夏祭り 予算・方針メモ.xlsx</small></span>
+      <span class="chev">▾</span>
+    </button>
+    <div class="acc-panel"><div class="card">
+      <ul class="policy">
+        <li><span class="flag">変更</span><b>引換券（金券）の販売・利用は今年は行わない。</b>（昨年までは額面50円×20枚綴りで組長が各家へ販売 → 今年は廃止）</li>
+        <li><span class="flag new">中心</span><b>盆踊りを中心</b>に、世代を超えて皆で楽しめるお祭りにする。7組・荻野様の団体（尺八・歌・太鼓）に出演依頼。<b>出演料：団体一括 30,000円</b></li>
+        <li><span class="flag new">新規</span><b>トランシーバーを新規購入（約10,000円）。</b>運営連絡用。</li>
+        <li><span class="flag">変更</span><b>セイワコミセンから物品を借用する。</b>（当初は借用なしの方針だったが、自治会長の意向により借用することに変更）</li>
+        <li><span class="flag keep">継続</span><b>ビンゴ景品</b>は昨年のような大きな金額差をつけず、<b>多くの人に行き渡るように</b>する。</li>
+        <li><span class="flag keep">継続</span><b>子ども会</b>：当日30分前から「手作りうちわ」を製作し、それを持って参加。</li>
+        <li><span class="flag keep">継続</span><b>縁日「子供店長」</b>：子どもが1人15分程度で交代しながら接客を体験。露店運営・補助は青年団。</li>
+        <li>📌 出演料＋トランシーバーで約40,000円の支出となるため、<b>景品は控えめになる見込み</b>。</li>
+      </ul>
+    </div></div>
+  </section>
+
+  <!-- 6/28 運営会合の決定 -->
+  <section class="acc" id="meeting0628">
+    <button class="acc-head">
+      <span class="htxt"><span class="ttl"><span class="em">📝</span>6/28 運営会合の決定（最新）</span>
+      <small>2026年6月28日 会合より。録音「拝師808-1.m4a」から起こし</small></span>
+      <span class="chev">▾</span>
+    </button>
+    <div class="acc-panel"><div class="card">
+      <ul class="policy">
+        <li><span class="flag keep">予算</span><b>備品購入費は現時点で約64,200円。</b>消防団の焼きそば代として<b>30,000円を仮払い済み</b>。ダーツボード・コルク玉・射的用の鉄砲（耐久性の高いもの3丁）を買い足し検討。</li>
+        <li><span class="flag">価格</span><b>焼きそば＝200円を維持</b>（1パックの量を11食→12食に調整して実利を確保。※青垣など他地域は500円）。<b>生ビールを導入</b>し、コップサイズ調整で<b>250〜300円</b>で販売。</li>
+        <li><span class="flag new">縁日</span>窓4つを使い<b>射的（鉄砲・弓矢）・ボール投げ</b>を実施。<b>運営は青年団</b>に任せ、各コーナーにリーダーを置き<b>若手を登用</b>して次世代を育てる。</li>
+        <li><span class="flag new">盆踊り</span>踊り手を増やすため、<b>踊った人にビンゴの「ワイルドカード」（最初から1マス開いたカード）を付与</b>、または区長・公民館長らによる<b>表彰</b>を行う。</li>
+        <li><span class="flag new">インカム</span>合計8台。まず<b>松尾（環樹）が4台（1万円未満）を購入してテスト</b>→良ければ青年団予算で追加4台。</li>
+        <li><span class="flag keep">日程</span><b>第一回実行委員会＝7月19日(日)</b>。第二回は8月入ってすぐ（去年は8/3）。</li>
+      </ul>
+      <div class="note"><b>過去実績の参考：</b>去年の売上 約12万円（金券含め18万円分が動いた）。物品＝弓3本・矢3本/セット・テント4張り・軽トラ4台。</div>
+
+      <h3 style="font-size:16px;margin-top:18px;">この会合で決まった To-Do</h3>
+      <table class="money">
+        <tr><th>重要度</th><th>担当</th><th>タスク</th><th>期限</th></tr>
+        <tr><td>高</td><td>環樹</td><td>7組・荻野さんとLINEで日程調整し、打ち合わせを実施</td><td>至急（まず日程調整）</td></tr>
+        <tr><td>高</td><td>青年団 松原</td><td>出欠確認（LINE）・当日人員把握</td><td>7/19まで</td></tr>
+        <tr><td>高</td><td>環樹</td><td>インカム4台 購入＆動作テスト</td><td>7/19まで</td></tr>
+        <tr><td>高</td><td>環樹</td><td>警察へパトロール依頼／科研電気へ駐車場借用依頼</td><td>当日まで</td></tr>
+        <tr><td>中</td><td>環樹</td><td>消防への火気使用届（消火器配置の地図含む）</td><td>当日まで</td></tr>
+        <tr><td>中</td><td>青年団</td><td>縁日・射的の景品買い出し（安いもの中心）</td><td>7/19以降</td></tr>
+        <tr><td>中</td><td>青年団リーダー</td><td>各コーナーのリーダー選定・若手の承諾確認</td><td>7/19まで</td></tr>
+        <tr><td>低</td><td>環樹</td><td>笹の調達（吉春さんに相談、軽トラで取りに）</td><td>当日前</td></tr>
+        <tr><td>低</td><td>永間</td><td>物干し竿（提灯吊り用）の準備</td><td>設営時</td></tr>
+      </table>
+
+      <h3 style="font-size:16px;margin-top:18px;">館長（永間さん）からの引き継ぎ事項</h3>
+      <ul class="policy">
+        <li><b>警察へのパトロール要請</b> — 開催時間帯を伝えて依頼。祭り中は住民が留守になり空き巣リスク／通学路への車両侵入・渋滞事故の防止。</li>
+        <li><b>消防への火気使用届</b> — ホットプレート含む火気使用は、配置図と消火器設置場所を明記して届け出。責任者明確化・安全管理。</li>
+        <li><b>駐車場・企業への挨拶</b> — 科研電気など近隣企業へ駐車場借用とパンフ配布で協力依頼。来場者の駐車確保／寄付（ビール・ジュース等）。</li>
+        <li><b>自治会保険の確認</b> — 包括保険を確認し、域外参加者の怪我への対応を想定。公民館でなく自治会判断として責任の所在を明確に。</li>
+        <li><b>設営・撤去の効率化</b> — テント設営を優先、ステージ配置を決めてから矢倉を組む。配置が決まらないと長引く（過去23時まで）・熱中症リスク。</li>
+        <li><b>備品管理と次世代継承</b> — 設営ノウハウを青年団に教えリーダーを任せる。属人化を防ぎ、将来は青年団主導で公民館の負担を減らす。</li>
+      </ul>
+
+      <div class="note">持ち越し：縁日の景品内容（安くて打ちたくなるもの）の選定／文化イベント（10/25予定のフェス）の詳細・出演者確定／テント設営の詳細配置（矢倉との兼ね合い）。</div>
+    </div></div>
+  </section>
+
+  <!-- 連絡先 -->
+  <section class="acc" id="contact">
+    <button class="acc-head">
+      <span class="htxt"><span class="ttl"><span class="em">📞</span>連絡先・関係者</span>
+      <small>誰に何を頼むか</small></span>
+      <span class="chev">▾</span>
+    </button>
+    <div class="acc-panel"><div class="card">
+      <div class="contacts">
+        <div class="contact"><div class="role">拝師青年団 団長</div><div class="name">永間 智晶</div><div class="tel">（電話は委員会内で別途共有）</div></div>
+        <div class="contact"><div class="role">拝師公民館 分館長</div><div class="name">松尾 環樹</div><div class="tel">（電話は委員会内で別途共有）</div></div>
+        <div class="contact"><div class="role">盆踊り出演（7組）</div><div class="name">荻野 様 の団体</div><div class="tel">尺八・歌・太鼓／7〜8名</div></div>
+        <div class="contact"><div class="role">自治会長（主催・回覧）</div><div class="name">足立 政明 様</div><div class="tel">回覧・賞品（自治会長賞）</div></div>
+        <div class="contact"><div class="role">露店運営・子供店長補助・設営撤去</div><div class="name">拝師青年団</div><div class="tel">当日集合時間は別途連絡</div></div>
+        <div class="contact"><div class="role">手作りうちわ・子供店長</div><div class="name">子ども会</div><div class="tel">保護者の付き添い依頼</div></div>
+        <div class="contact"><div class="role">物品借用（長椅子20脚）</div><div class="name">福知山市立 修斉小学校</div><div class="tel">借用期間 8/7〜8/19</div></div>
+        <div class="contact"><div class="role">物品借用（自治会長の意向）</div><div class="name">セイワコミセン</div><div class="tel">物品貸出申請書を提出</div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 準備の段取り -->
+  <section class="acc" id="timeline">
+    <button class="acc-head">
+      <span class="htxt"><span class="ttl"><span class="em">🗓</span>準備の段取り（タイムライン）</span>
+      <small>当日までに何を・いつ動かすか</small></span>
+      <span class="chev">▾</span>
+    </button>
+    <div class="acc-panel"><div class="card">
+      <div class="tl">
+        <div class="item"><div class="when">〜6月：方針を固める</div>
+          <div class="what">予算・方針メモを作成（金券廃止・盆踊り中心・トランシーバー購入を決定）。<span class="doc">→ 令和8年度 予算・方針メモ.xlsx</span></div></div>
+        <div class="item"><div class="when">7月上旬：各所へ依頼文書を出す</div>
+          <div class="what">盆踊り出演依頼（荻野様）／青年団への協力依頼／子供店長 募集・運営案／子ども会 手作りうちわ案内／自治会長へ回覧依頼。
+          <span class="doc">→ 盆踊り出演のお願い・青年団へのご協力のお願い・縁日「子供店長」運営案・手作りうちわ製作のご案内・足立自治会長様 各.docx</span></div></div>
+        <div class="item"><div class="when">第一回 実行委員会＝7月19日(日)</div>
+          <div class="what">拝師公会堂。各組の実行委員（組長）を招集し、今年の方針・役割分担を共有。<b>6/28会合で7/19(日)に決定</b>。<span class="doc">→ 第一回拝師夏祭り実行委員会のご案内.docx</span></div></div>
+        <div class="item"><div class="when">7月下旬〜8月上旬：手配・購入</div>
+          <div class="what">小学校へ物品借用申請（長椅子20脚・期間8/7〜8/19）／セイワコミセンへ物品貸出申請／トランシーバー購入（約1万円）／買い出し（飲み物・景品）。
+          <span class="doc">→ 物品借用書(小学校).xlsx・物品貸出申請書（セイワコミセン）.xlsx・買い出し一覧.xlsx</span></div></div>
+        <div class="item"><div class="when">第二回 実行委員会＝8月2日</div>
+          <div class="what">最終確認（過去例：祭り直前の土曜 19:00 拝師公会堂）。配置・進行・係の最終詰め。<span class="doc">→ 過去：第二回実行委員会のご案内.docx</span></div></div>
+        <div class="item"><div class="when">祭り当日：8/15(土) 18:00開始</div>
+          <div class="what">午前7:30〜 交通規制開始 → 設営（長椅子・屋台・配置図どおり）→ 17:00 子どもうちわ製作集合 → 18:00 開始（下記「当日の進行」）。<span class="doc">→ 夏祭り配置図.pdf</span></div></div>
+        <div class="item"><div class="when">後日：会計報告・精算</div>
+          <div class="what">屋台ごとの精算（仮払と金券枚数を相殺）／公民館の収支報告をまとめる。<span class="doc">→ 夏祭り屋台精算書.xlsx・過去：会計報告.xlsx</span></div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 当日の進行 -->
+  <section class="acc" id="day">
+    <button class="acc-head">
+      <span class="htxt"><span class="ttl"><span class="em">🎆</span>当日の進行</span>
+      <small>例年ベースの進行表（出典：司会原稿・パンフレット）。<span class="tag-confirm">今年は金券なし。プログラムは委員会で要確認</span></small></span>
+      <span class="chev">▾</span>
+    </button>
+    <div class="acc-panel"><div class="card">
+      <table class="sched">
+        <tr><th class="time">時刻</th><th>プログラム</th><th>担当・メモ</th></tr>
+        <tr><td class="time">7:30</td><td>交通規制 開始</td><td>会場周辺。回覧で周知済み</td></tr>
+        <tr><td class="time">日中</td><td>設営</td><td>長椅子・屋台・音響・配置図どおり。実行委員＋青年団</td></tr>
+        <tr><td class="time">17:00</td><td>子ども集合・手作りうちわ製作</td><td>子ども会。18:00開始の30〜60分前から製作。完成したうちわは当日使用</td></tr>
+        <tr><td class="time">17:30</td><td>子供ゲーム大会／夜店オープン</td><td>露店は青年団。子供店長は15分交代。<b>縁日＝窓4つで射的（鉄砲・弓矢）・ボール投げ</b>、各コーナーにリーダー（若手登用）</td></tr>
+        <tr><td class="time">18:00</td><td>開会・挨拶</td><td><b>夏祭り 開始。</b>自治会長</td></tr>
+        <tr><td class="time">18:10</td><td>（特別出演なし）</td><td>今年は和太鼓などの特別出演はなし。<b>盆踊り中心</b>の構成</td></tr>
+        <tr><td class="time">18:50</td><td>盆踊り</td><td><b>今年の中心。</b>荻野団体（尺八・歌・太鼓）。大きな輪を作る。<b>踊った人へ特典＝ビンゴのワイルドカード（1マス開き）付与、または区長・公民館長らによる表彰</b></td></tr>
+        <tr><td class="time">19:30</td><td>ビンゴ大会</td><td>組長がカード配布（1人1枚厳守）。公民館がルール説明。景品は薄く広く。<b>盆踊り参加者にはワイルドカード（最初から1マス開き）</b></td></tr>
+        <tr><td class="time">20:30</td><td>松明行列</td><td><b>今年も実施。</b>消防団・防災リーダー・組長が安全管理</td></tr>
+        <tr><td class="time">21:00</td><td>閉会・挨拶／後片付け</td><td>副自治会長。全員で片付け・借用品の返却準備</td></tr>
+        <tr><td class="time">21:30</td><td>解散</td><td></td></tr>
+      </table>
+    </div></div>
+  </section>
+
+  <!-- 役割別 -->
+  <section class="acc" id="roles">
+    <button class="acc-head">
+      <span class="htxt"><span class="ttl"><span class="em">✅</span>役割別やること</span>
+      <small>担当ボタンで絞り込み。チェックリストとして使えます</small></span>
+      <span class="chev">▾</span>
+    </button>
+    <div class="acc-panel">
+      <div class="filter">
+        <button class="active" data-role="all">すべて</button>
+        <button data-role="kominkan">公民館（館長・分館長）</button>
+        <button data-role="iin">実行委員（組長）</button>
+        <button data-role="seinen">青年団</button>
+        <button data-role="kodomo">子ども会</button>
+        <button data-role="ogino">盆踊り（荻野団体）</button>
+        <button data-role="jichi">自治会</button>
+      </div>
+
+      <div class="rolecard" data-role="kominkan">
+        <h3>🏛 公民館（松尾 分館長）<span class="who">全体統括</span></h3>
+        <ul class="check">
+          <li>予算・方針メモを作り、第一回実行委員会で共有する</li>
+          <li>各所への依頼文書を発送（盆踊り・青年団・子供店長・うちわ・自治会回覧）</li>
+          <li>実行委員会を招集（第一回 日程調整中、第二回 8月上旬）</li>
+          <li>小学校へ物品借用申請（長椅子20脚／8/7〜8/19）</li>
+          <li>セイワコミセンへ物品貸出申請（自治会長の意向で借用する）</li>
+          <li>トランシーバーを購入（約1万円）</li>
+          <li>ビンゴのルール説明（当日）・景品手配（薄く広く）</li>
+          <li>会計：仮払・精算・収支報告をまとめる</li>
+        </ul>
+      </div>
+      <div class="rolecard" data-role="iin">
+        <h3>📋 実行委員（各組の組長 1〜10組）<span class="who">松尾さん＝10組</span></h3>
+        <ul class="check">
+          <li>第一回・第二回 実行委員会に出席</li>
+          <li>設営・撤去の手伝い</li>
+          <li>ビンゴカードを参加者へ配布（1人1枚厳守）</li>
+          <li>松明行列の安全管理（消防団・防災リーダーと）</li>
+        </ul>
+      </div>
+      <div class="rolecard" data-role="seinen">
+        <h3>🎏 拝師青年団<span class="who">現場の主力</span></h3>
+        <ul class="check">
+          <li>各種露店（縁日・飲食）の運営</li>
+          <li>縁日「子供店長」の補助（15分交代の進行・安全管理）</li>
+          <li>盆踊りおよび会場の設営・撤去の補助</li>
+          <li>金銭の取扱いは大人（青年団・係）が担当</li>
+        </ul>
+      </div>
+      <div class="rolecard" data-role="kodomo">
+        <h3>🪭 子ども会<span class="who">保護者の付き添い依頼</span></h3>
+        <ul class="check">
+          <li>17:00に拝師公会堂へ集合し「手作りうちわ」を製作（18:00の夏祭り開始前。材料は公民館が用意）</li>
+          <li>作ったうちわを持って夏祭りに参加</li>
+          <li>子供店長として縁日で接客を体験（呼び込み・受付・景品渡し）</li>
+        </ul>
+      </div>
+      <div class="rolecard" data-role="ogino">
+        <h3>🥁 盆踊り出演（7組・荻野団体）<span class="who">今年の中心</span></h3>
+        <ul class="check">
+          <li>尺八・歌・太鼓による盆踊りの演奏と進行（7〜8名）</li>
+          <li>場所：拝師公会堂前広場</li>
+          <li>必要機材・準備物は事前に公民館と打ち合わせ</li>
+          <li>出演料：団体一括 30,000円</li>
+        </ul>
+      </div>
+      <div class="rolecard" data-role="jichi">
+        <h3>🏘 自治会（主催）<span class="who">足立自治会長</span></h3>
+        <ul class="check">
+          <li>主催として全体を後援、自治会予算を充当</li>
+          <li>案内・回覧の配布（ポスト投函・回覧板）</li>
+          <li>ジャンケン大会などの賞品（自治会長賞ほか）</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 予算・会計 -->
+  <section class="acc" id="money">
+    <button class="acc-head">
+      <span class="htxt"><span class="ttl"><span class="em">💰</span>予算・会計</span>
+      <small>出典：予算・方針メモ／買い出し一覧／過去の会計報告</small></span>
+      <span class="chev">▾</span>
+    </button>
+    <div class="acc-panel"><div class="card">
+      <h3 style="margin-top:0;font-size:16px;">支出のメモ（令和8年度）</h3>
+      <table class="money">
+        <tr><th>No</th><th>項目</th><th>金額</th><th>備考</th></tr>
+        <tr><td>1</td><td>盆踊り出演料（荻野様 団体）</td><td class="num">30,000円</td><td>7〜8名分・団体一括</td></tr>
+        <tr><td>2</td><td>インカム（トランシーバー）</td><td class="num">8台</td><td>まず環樹が4台（1万円未満）購入テスト→良ければ青年団予算で追加4台</td></tr>
+        <tr><td>3</td><td>備品購入費（現時点）</td><td class="num">約64,200円</td><td>ダーツボード・コルク玉・射的鉄砲3丁ほか</td></tr>
+        <tr><td>4</td><td>消防団 焼きそば代（仮払い済）</td><td class="num">30,000円</td><td>6/28時点で仮払い済み</td></tr>
+        <tr><td>5</td><td>ビンゴ大会 景品</td><td class="num">—</td><td>金額差をつけず多くの人へ</td></tr>
+        <tr><td>6</td><td>縁日 景品・材料</td><td class="num">—</td><td>子供店長運営・安いもの中心</td></tr>
+        <tr><td>7</td><td>屋台 飲食材料費</td><td class="num">—</td><td>買い出し一覧参照</td></tr>
+        <tr><td>8</td><td>消耗品・その他</td><td class="num">—</td><td></td></tr>
+        <tr class="tot"><td colspan="2">支出 合計</td><td class="num">未定項目あり</td><td>確定後に自動集計</td></tr>
+      </table>
+      <div class="note"><b>今年の収支設計（6/28会合・金券廃止に伴う取り決め）：</b><br>
+      ・公民館予算として<b>20万円</b>をいただく。<br>
+      ・そのうち<b>10万円は松尾（環樹）が公民館の必要経費等を支払う</b>。<br>
+      ・残り<b>10万円は永間さん＆青年団の屋台関連の費用</b>として立替に充てる。<br>
+      ・<b>屋台は支出より収入が上回る見込み</b>なので、後から<b>永間さん側からこの10万円を返してもらう</b>流れ。<br>
+      ・<b>屋台の運営は永間さん（青年団）にお任せ</b>（運営自体は特に問題なし）。</div>
+      <div class="note"><b>会計の型（過去の会計報告より）：</b> 支出はお茶・印刷・景品（ビンゴ）・養生テープ・出演お礼／お車代・準備の飲食など。
+      購入はレシート保管 → 収入の部／支出の部に項目・店名・金額・日付で記帳 → 小計・合計を出す。</div>
+    </div></div>
+  </section>
+
+  <!-- 屋台・買い出し -->
+  <section class="acc" id="stalls">
+    <button class="acc-head">
+      <span class="htxt"><span class="ttl"><span class="em">🏮</span>屋台・縁日と買い出し</span>
+      <small>出典：夏祭り屋台精算書／買い出し一覧</small></span>
+      <span class="chev">▾</span>
+    </button>
+    <div class="acc-panel"><div class="card">
+      <h3 style="margin-top:0;font-size:16px;">出店（精算書のシート＝出店団体）</h3>
+      <p style="margin:4px 0 14px;">拝師盛り上げ隊／子供会／有志屋台（焼き鳥）／有志屋台（農区）／飲み物販売／ダーツ／射的 など。
+      各団体に<b>仮払</b>を出し、当日の<b>金券枚数</b>と相殺して精算（※今年は金券廃止のため、精算方法は要確認）。</p>
+
+      <div class="note"><b>6/28会合で決まった価格・中身：</b>
+      ・<b>焼きそば＝200円を維持</b>（1パックの量を11食→12食に調整して実利確保。※青垣など他地域は500円）。
+      ・<b>生ビールを導入</b>、コップサイズ調整で<b>250〜300円</b>。
+      ・<b>縁日＝窓4つで射的（鉄砲・弓矢）・ボール投げ</b>。運営は青年団、各コーナーにリーダー（若手登用）。
+      ・景品の買い出しは<b>安いもの中心</b>（具体的な選定は持ち越し）。</div>
+
+      <h3 style="font-size:16px;">買い出し一覧（金額の目安）</h3>
+      <table class="money">
+        <tr><th>区分</th><th>品目</th><th>内容</th><th>金額</th></tr>
+        <tr><td>飲み物</td><td>ビール（スーパードライ）</td><td>4,268円×6箱</td><td class="num">25,608円</td></tr>
+        <tr><td>飲み物</td><td>ジュース 各種</td><td>1,872円×5</td><td class="num">9,360円</td></tr>
+        <tr><td>飲み物</td><td>ノンアルコール</td><td>98円×20</td><td class="num">1,960円</td></tr>
+        <tr><td>景品</td><td>ゲーム大会 景品</td><td>2,200円×10</td><td class="num">22,000円</td></tr>
+        <tr><td>景品</td><td>ビンゴ（参加賞ほか）</td><td>参加賞358×40＋3,000×3・2,000×7・1,000×7・500×10</td><td class="num">約49,320円</td></tr>
+        <tr class="tot"><td colspan="3">景品 合計（ゲーム＋ビンゴ）</td><td class="num">71,320円</td></tr>
+      </table>
+      <div class="note">※上の金額は買い出し一覧シートの数値です。<span class="tag-confirm">今年の方針「景品は控えめ」を反映して要調整。</span></div>
+    </div></div>
+  </section>
+
+  <!-- ファイル一覧 -->
+  <section class="acc" id="files">
+    <button class="acc-head">
+      <span class="htxt"><span class="ttl"><span class="em">📁</span>元ファイル一覧</span>
+      <small>USB内 公民館フォルダの置き場所</small></span>
+      <span class="chev">▾</span>
+    </button>
+    <div class="acc-panel">
+      <details class="files" open>
+        <summary>2026 年度フォルダ（公民館/2026）</summary>
+        <ul>
+          <li>令和8年度 拝師夏祭り 予算・方針メモ.xlsx</li>
+          <li>第一回拝師夏祭り実行委員会のご案内.docx</li>
+          <li>盆踊り出演のお願い（荻野様）.docx</li>
+          <li>青年団へのご協力のお願い.docx</li>
+          <li>縁日「子供店長」募集・運営案.docx</li>
+          <li>手作りうちわ製作のご案内（子ども会）.docx</li>
+          <li>足立政明自治会長様.docx（回覧依頼）</li>
+          <li>物品借用書(小学校）.xlsx / .pdf</li>
+          <li>物品貸出申請書（セイワコミセン）.xlsx / .pdf</li>
+          <li>買い出し一覧.xlsx / .pdf</li>
+          <li>夏祭り屋台精算書.xlsx</li>
+          <li>夏祭り配置図.pdf</li>
+          <li>下豊富球技大会参加者募集.docx / .pdf（別行事）</li>
+        </ul>
+      </details>
+      <details class="files">
+        <summary>過去年度の参考（公民館/2019〜2025）</summary>
+        <ul>
+          <li>夏祭り 司会原稿.xlsx（2019）＝当日の進行</li>
+          <li>夏祭り 会計報告.xlsx（2019）＝収支の型</li>
+          <li>夏祭・ふれあいスポーツ 実行委員名.xlsx（2021）＝組ごとの委員</li>
+          <li>拝師夏祭パンフレット.doc（2023）＝プログラム・夜店</li>
+          <li>第一回／第二回 実行委員会のご案内.docx（各年）</li>
+          <li>夏祭りクイズカード.xlsx（2023）</li>
+          <li>夏祭り引換券販売について.docx（〜2025／今年は廃止）</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    令和8年度 拝師夏祭り 運営手順書 ／ 拝師公民館（分館長 松尾環樹）<br>
+    元データ：USB「公民館」フォルダ 2026年度＋過去年度ファイルより作成。<b>2026/6/28 運営会合の議事録（録音より起こし）を反映済み。</b><span class="tag-confirm">赤字「要確認」</span>は実行委員会で確定する項目です。
+  </footer>
+
+</div>
+
+<button class="printbtn" onclick="window.print()">🖨 印刷 / PDF保存</button>
+
+<script>
+  // ---- アコーディオン開閉 ----
+  document.querySelectorAll('.acc-head').forEach(h=>{
+    h.addEventListener('click',()=>h.closest('.acc').classList.toggle('open'));
+  });
+  function setAll(v){document.querySelectorAll('.acc').forEach(a=>a.classList.toggle('open',v));}
+  document.getElementById('openAll').addEventListener('click',()=>setAll(true));
+  document.getElementById('closeAll').addEventListener('click',()=>setAll(false));
+
+  // ナビをクリックしたら、そのセクションを開く
+  document.querySelectorAll('nav a').forEach(a=>{
+    a.addEventListener('click',()=>{
+      const t=document.querySelector(a.getAttribute('href'));
+      if(t && t.classList.contains('acc')) t.classList.add('open');
+    });
+  });
+
+  // 役割フィルタ
+  const btns=document.querySelectorAll('.filter button');
+  const cards=document.querySelectorAll('.rolecard');
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    btns.forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    const r=b.dataset.role;
+    cards.forEach(c=>{ c.style.display=(r==='all'||c.dataset.role===r)?'':'none'; });
+  }));
+
+  // 印刷時は全部開く → 印刷後に元へ戻す
+  window.addEventListener('beforeprint',()=>{
+    document.querySelectorAll('.acc').forEach(a=>{ if(!a.classList.contains('open')) a.classList.add('open','_wasclosed'); });
+  });
+  window.addEventListener('afterprint',()=>{
+    document.querySelectorAll('.acc._wasclosed').forEach(a=>a.classList.remove('open','_wasclosed'));
+  });
+
+  // 最初は「今年の方針」だけ開いておく
+  document.getElementById('policy').classList.add('open');
+</script>
+</body>
+</html>
